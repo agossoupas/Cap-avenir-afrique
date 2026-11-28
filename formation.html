@@ -527,6 +527,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="offline-data.js"></script>
 
   <script>
     const SUPABASE_URL = "https://fhqppofwnoxiexnxivfx.supabase.co";
@@ -739,23 +740,18 @@ const idPartage = new URLSearchParams(location.search).get("offre");
         }
 
         formations = (data || []).filter(nonExpiree);
+        window.CAAOffline.saveOffers(data || []);
         afficherFormations();
-
       } catch (error) {
         console.error("Erreur lors du chargement des formations :", error);
-
-        compteur.textContent = "";
-
-        resultats.innerHTML = `
-          <div class="message">
-            <h3>Les formations ne sont pas accessibles actuellement</h3>
-            <p>
-              Le contenu informatif de cette page reste disponible.
-              Nous vous invitons à revenir plus tard pour consulter les
-              opportunités publiées.
-            </p>
-          </div>
-        `;
+        formations = window.CAAOffline.getOffers().filter(o => o.publie !== false && String(o.type||"").toLowerCase() === "formation" && nonExpiree(o));
+        if (formations.length) {
+          afficherFormations();
+          compteur.textContent += " · Mode hors connexion : dernières annonces enregistrées";
+        } else {
+          compteur.textContent = "";
+          resultats.innerHTML = '<div class="message"><h3>Connexion nécessaire pour charger les formations</h3><p>Aucune formation récente n\'est encore enregistrée sur cet appareil. Reconnecte-toi pour actualiser les annonces.</p></div>';
+        }
       }
     }
 
