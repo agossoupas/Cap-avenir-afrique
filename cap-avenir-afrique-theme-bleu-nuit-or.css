@@ -27,3 +27,26 @@ footer a:hover{color:var(--caa-gold)!important}
 .site-menu a{color:var(--caa-ink)!important}
 .site-menu a:hover,.site-menu a[aria-current=page]{background:#f0f2f9!important;color:var(--caa-navy)!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+/* Navigation harmonisée et lisible sur mobile */
+header nav, body > nav, main > nav, nav[aria-label="Navigation principale"]{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;
+}
+header nav a, body > nav a, main > nav a, nav[aria-label="Navigation principale"] a{
+  display:inline-flex;align-items:center;padding:9px 11px;border-radius:9px;
+  text-decoration:none;font-size:13px;font-weight:700;line-height:1.25;
+}
+header nav a:hover, body > nav a:hover, main > nav a:hover,
+nav[aria-label="Navigation principale"] a:hover{
+  background:rgba(231,184,75,.13);text-decoration:none;
+}
+@media(max-width:760px){
+  header{gap:12px!important}
+  header nav, body > nav, main > nav, nav[aria-label="Navigation principale"]{
+    width:100%;justify-content:flex-start;gap:5px;padding-top:8px;
+  }
+  header nav a, body > nav a, main > nav a, nav[aria-label="Navigation principale"] a{
+    padding:8px 9px;font-size:12px;
+  }
+}
