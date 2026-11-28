@@ -50,3 +50,9 @@ nav[aria-label="Navigation principale"] a:hover{
     padding:8px 9px;font-size:12px;
   }
 }
+
+/* Accessibilité clavier et confort de lecture */
+:focus-visible{outline:3px solid var(--caa-gold)!important;outline-offset:3px!important}
+html{scroll-padding-top:84px}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(max-width:600px){body{overflow-wrap:break-word}img,video{max-width:100%;height:auto}}
