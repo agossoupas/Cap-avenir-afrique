@@ -8,6 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#17213b;font:15px Arial,sans-serif;line-height:1.6}header{background:#fff;padding:15px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e5e8f0}header a{color:#101b3d;text-decoration:none;font-weight:bold}main{max-width:1050px;width:92%;margin:35px auto}.hero{background:linear-gradient(120deg,#172653,#263c75);color:white;padding:28px;border-radius:18px;margin-bottom:22px}.hero h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;color:#e1f2e7}#liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card,.empty{background:#fff;border:1px solid #e5e8f0;border-radius:14px;padding:19px}.card{display:flex;flex-direction:column;gap:8px}.card h2{font-size:18px;color:#172653;margin:4px 0}.meta{font-size:13px;color:#68776f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}.btn{display:inline-block;padding:9px 13px;border-radius:9px;background:#101b3d;color:#fff!important;text-decoration:none;border:0;font-weight:bold;font-size:13px;cursor:pointer}.btn.light{background:#edf0f8;color:#172653!important}.empty{grid-column:1/-1;text-align:center}.empty a{color:#101b3d;font-weight:bold}footer{text-align:center;padding:25px;color:#68776f;font-size:12px}@media(max-width:600px){header{flex-direction:column}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="offline-data.js"></script>
 <link rel="stylesheet" href="demolab-home.css">
   <link rel="stylesheet" href="cap-avenir-afrique-theme-bleu-nuit-or.css">
   <link rel="stylesheet" href="app-shell-mobile.css">
@@ -32,7 +33,27 @@ function ids(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").map(String
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 function empty(message,detail){list.replaceChildren();const box=el("div","empty");box.append(el("h2","",message||"Aucun favori pour le moment"),el("p","",detail||(message?"Vérifie ta connexion puis actualise la page.":"Sur une annonce, appuie sur Ajouter aux favoris pour la retrouver ici.")));const a=el("a","","Découvrir les offres →");a.href="emplois.html";box.append(a);list.append(box)}
 function render(rows){list.replaceChildren();if(!rows.length){empty();return}rows.forEach(o=>{const c=el("article","card");c.append(el("span","meta",(o.type||"Opportunité").toUpperCase()),el("h2","",o.titre||"Offre sans titre"),el("p","meta",(o.organisme||"Organisme non précisé")+" · "+(o.lieu||"Lieu non précisé")));if(o.date_limite)c.append(el("p","meta","Date limite : "+new Date(o.date_limite+"T00:00:00").toLocaleDateString("fr-FR")));const actions=el("div","actions"),a=el("a","btn","Consulter l'offre");const type=String(o.type||"").toLowerCase();a.href=(type.includes("bourse")?"bourses.html":type.includes("formation")?"formation.html":"emplois.html")+"?offre="+encodeURIComponent(o.id);actions.append(a);const rm=el("button","btn light","Retirer");rm.type="button";rm.addEventListener("click",()=>{localStorage.setItem(KEY,JSON.stringify(ids().filter(x=>x!==String(o.id))));load()});actions.append(rm);c.append(actions);list.append(c)})}
-async function load(){const saved=ids();count.textContent=saved.length+" favori(s) enregistré(s)";if(!saved.length){empty();return}try{if(!window.supabase)throw new Error("Supabase indisponible");const client=window.supabase.createClient(URL,API);const result=await client.from("offres").select("id,titre,type,organisme,lieu,date_limite,publie").eq("publie",true).in("id",saved);if(result.error)throw result.error;const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");const rows=(result.data||[]).filter(o=>!o.date_limite||o.date_limite>=today);const unavailable=saved.length-rows.length;count.textContent=rows.length+" offre(s) favorite(s) disponible(s)"+(unavailable>0?" · "+unavailable+" indisponible(s) ou expirée(s)":"");if(!rows.length&&unavailable>0){empty("Tes favoris ne sont plus disponibles","Les annonces enregistrées ont été retirées, dépubliées ou ont dépassé leur date limite. Tu peux les retrouver si elles sont republiées.");return}render(rows)}catch(e){count.textContent="Erreur de chargement.";empty("Tes favoris n’ont pas pu être chargés.")}}
+async function load(){
+ const saved=ids();count.textContent=saved.length+" favori(s) enregistré(s)";
+ if(!saved.length){empty();return}
+ let rows=[],offline=false;
+ try{
+  if(!window.supabase)throw new Error("Supabase indisponible");
+  const client=window.supabase.createClient(URL,API);
+  const result=await client.from("offres").select("id,titre,type,organisme,lieu,date_limite,publie,lien_candidature,document_url,description,created_at").eq("publie",true).in("id",saved);
+  if(result.error)throw result.error;
+  rows=result.data||[];window.CAAOffline.saveOffers(rows);
+ }catch(e){
+  console.warn("Chargement des favoris depuis le cache local :",e);
+  rows=window.CAAOffline.getOffersByIds(saved).filter(o=>o.publie!==false);offline=true;
+ }
+ const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+ rows=rows.filter(o=>!o.date_limite||o.date_limite>=today);
+ const unavailable=saved.length-rows.length;
+ count.textContent=rows.length+" offre(s) favorite(s) disponible(s)"+(unavailable>0?" · "+unavailable+" indisponible(s) ou expirée(s)":"")+(offline?" · Mode hors connexion":"");
+ if(!rows.length&&unavailable>0){empty(offline?"Favoris non enregistrés sur cet appareil":"Tes favoris ne sont plus disponibles",offline?"Ces annonces n'ont pas encore été mises en cache. Reconnecte-toi une fois pour les charger.":"Les annonces enregistrées ont été retirées, dépubliées ou ont dépassé leur date limite.");return}
+ render(rows);
+}
 load();
 })();
 </script>  <script src="app-shell-mobile.js" defer></script>
