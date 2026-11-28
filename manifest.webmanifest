@@ -8,7 +8,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6f7fb",
+  "background_color": "#101b3d",
   "theme_color": "#101b3d",
   "categories": [
     "education",
@@ -26,6 +26,30 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explorer les offres",
+      "short_name": "Offres",
+      "url": "./emplois.html",
+      "icons": [
+        {
+          "src": "./app-icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Voir les bourses",
+      "short_name": "Bourses",
+      "url": "./bourses.html",
+      "icons": [
+        {
+          "src": "./app-icon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }
