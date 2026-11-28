@@ -4,7 +4,7 @@
 @media(max-width:760px){
   html{scroll-padding-top:76px}
   body{padding-top:62px!important;padding-bottom:78px!important}
-  body>.topbar,body>.site-header,body>header{display:none!important}
+  body>.topbar,body>.top,body>.site-header,body>header{display:none!important}
   .caa-appbar{display:flex;position:fixed;z-index:1000;inset:0 0 auto;height:62px;align-items:center;gap:10px;padding:8px 12px;background:var(--caa-navy);box-shadow:0 3px 14px #101b3d30}
   .caa-app-brand{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--caa-gold);color:var(--caa-navy);font:900 21px Manrope,Arial,sans-serif;text-decoration:none}
   .caa-app-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:#fff;border:1px solid #ffffff55;border-radius:12px;padding:0 11px;height:42px}
