@@ -56,11 +56,22 @@ jobs:
       - name: Synchroniser Capacitor
         run: npx cap sync android
 
-      - name: Construire l'APK
+      - name: Construire l'APK avec nouvelles tentatives
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for attempt in 1 2 3 4; do
+            echo "Tentative de compilation $attempt/4"
+            if ./gradlew assembleDebug --no-daemon; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              echo "Échec temporaire du téléchargement de dépendances. Nouvelle tentative dans 30 secondes."
+              sleep 30
+            fi
+          done
+          echo "La compilation a échoué après 4 tentatives."
+          exit 1
 
       - name: Publier l'APK comme artefact
         uses: actions/upload-artifact@v4
