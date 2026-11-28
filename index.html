@@ -166,7 +166,11 @@
         <div class="eyebrow"><i></i> TON PROCHAIN DÉPART COMMENCE ICI</div>
         <h1>Ne passe pas à côté de <span>ta prochaine opportunité.</span></h1>
         <p class="hero-copy">Emplois, stages, bourses, formations et bien plus : découvre des opportunités en Afrique et à l'international pour faire avancer tes ambitions.</p>
-        <a class="home-primary-cta" href="emplois.html">Explorer les opportunités <span aria-hidden="true">→</span></a>
+        <form class="caa-hero-search" action="emplois.html" method="get" role="search">
+          <label class="caa-search-label" for="caa-home-query">Recherche une opportunité</label>
+          <div class="caa-search-row"><input id="caa-home-query" name="q" type="search" placeholder="Métier, domaine, pays, organisme…" autocomplete="off"><button type="submit">Rechercher <span aria-hidden="true">→</span></button></div>
+          <div class="caa-search-suggestions"><a href="emplois.html?q=stage">Stages</a><a href="emplois.html?q=emploi">Emplois</a><a href="bourses.html">Bourses</a><a href="formation.html">Formations</a></div>
+        </form>
         <p class="hero-note">Des pistes concrètes pour apprendre, travailler et construire ton avenir.</p>
         <p class="hero-note">Recherche parmi les annonces publiées sur <strong>Cap Avenir Afrique</strong>.</p>
       </div>
