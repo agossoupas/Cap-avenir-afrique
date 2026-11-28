@@ -56,3 +56,14 @@ nav[aria-label="Navigation principale"] a:hover{
 html{scroll-padding-top:84px}
 button,a,input,select,textarea{touch-action:manipulation}
 @media(max-width:600px){body{overflow-wrap:break-word}img,video{max-width:100%;height:auto}}
+
+
+/* Neutralisation des anciens accents verts résiduels sur toutes les pages */
+:root{--green:#101b3d;--green-dark:#101b3d;--green-soft:#eef1f8;--ink:#202943;--muted:#65708a;--paper:#f6f7fb;--line:#e3e7f0;--gold:#e7b84b}
+.latest,.home-discover{background:#f0f2f9!important}
+.hero{background:radial-gradient(ellipse at 80% 15%,#34477d 0,transparent 38%),linear-gradient(120deg,#101b3d,#263b70)!important}
+footer{background:#101b3d!important;color:#e8edf8!important}
+.badge{background:#fff4d6!important;color:#75520b!important}
+.category-icon,.info-box,.filter,.site-menu a:hover{background:#f0f2f9!important}
+.filter.active,.filter:hover{background:#101b3d!important;border-color:#101b3d!important;color:#fff!important}
+.category:hover,.offer-card:hover{border-color:#e7b84b!important}
