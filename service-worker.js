@@ -1,4 +1,4 @@
-const CACHE_NAME = "cap-avenir-afrique-v19";
+const CACHE_NAME = "cap-avenir-afrique-v20";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ const APP_SHELL = [
   "./app-icon.svg",
   "./cap-avenir-afrique-favicon.png",
   "./cap-avenir-afrique-theme-bleu-nuit-or.css",
-  "./refonte.css"
+  "./refonte.css",
+  "./demolab-home.css"
 ];
 
 self.addEventListener("install", event => {
