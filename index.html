@@ -270,7 +270,7 @@
       const grid = document.getElementById("caa-latest-grid");
       const status = document.getElementById("caa-latest-status");
       if (!grid || !status) return;
-      const categoryPage = type => type === "bourse" ? "bourses.html" : type === "formation" ? "formation.html" : "emplois.html";
+      const categoryPage = type => { const value = String(type || "").toLowerCase(); return value.includes("bourse") ? "bourses.html" : value.includes("formation") ? "formation.html" : "emplois.html"; };
       const safeLink = value => { try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.href : ""; } catch (_) { return ""; } };
       const make = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = value || ""; return el; };
       try {
@@ -278,7 +278,8 @@
         const client = window.supabase.createClient("https://fhqppofwnoxiexnxivfx.supabase.co", "sb_publishable_U2NwuXutHMG_F8Ee8sEuIg_mMBJ3TY0");
         const { data, error } = await client.from("offres").select("id,titre,type,organisme,lieu,date_limite,lien_candidature,created_at").eq("publie", true).order("created_at", { ascending: false }).limit(6);
         if (error) throw error;
-        const today = new Date().toISOString().slice(0,10);
+        const now = new Date();
+        const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
         const rows = (data || []).filter(item => !item.date_limite || item.date_limite >= today);
         grid.replaceChildren();
         if (!rows.length) {
@@ -294,7 +295,7 @@
           const deadline = make("p","caa-latest-meta", "Date limite : " + (item.date_limite ? new Date(item.date_limite + "T00:00:00").toLocaleDateString("fr-FR") : "À vérifier auprès de l'organisme"));
           const actions = make("div","caa-latest-actions","");
           const details = make("a","caa-latest-detail","Voir l'annonce");
-          details.href = categoryPage(item.type) + "?q=" + encodeURIComponent(item.titre || "");
+          details.href = categoryPage(item.type) + "?offre=" + encodeURIComponent(item.id);
           actions.append(details);
           const applyUrl = safeLink(item.lien_candidature);
           if (applyUrl) {
