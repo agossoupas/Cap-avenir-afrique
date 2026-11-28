@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="demolab-home.css">
   <link rel="stylesheet" href="cap-avenir-afrique-theme-bleu-nuit-or.css">
+  <link rel="stylesheet" href="app-shell-mobile.css">
 </head><body>
 <header><a href="index.html">Cap Avenir Afrique</a><nav aria-label="Navigation principale">
 <a href="index.html">Accueil</a>
@@ -34,4 +35,5 @@ function render(rows){list.replaceChildren();if(!rows.length){empty();return}row
 async function load(){const saved=ids();count.textContent=saved.length+" favori(s) enregistré(s)";if(!saved.length){empty();return}try{if(!window.supabase)throw new Error("Supabase indisponible");const client=window.supabase.createClient(URL,API);const result=await client.from("offres").select("id,titre,type,organisme,lieu,date_limite,publie").eq("publie",true).in("id",saved);if(result.error)throw result.error;const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");const rows=(result.data||[]).filter(o=>!o.date_limite||o.date_limite>=today);const unavailable=saved.length-rows.length;count.textContent=rows.length+" offre(s) favorite(s) disponible(s)"+(unavailable>0?" · "+unavailable+" indisponible(s) ou expirée(s)":"");if(!rows.length&&unavailable>0){empty("Tes favoris ne sont plus disponibles","Les annonces enregistrées ont été retirées, dépubliées ou ont dépassé leur date limite. Tu peux les retrouver si elles sont republiées.");return}render(rows)}catch(e){count.textContent="Erreur de chargement.";empty("Tes favoris n’ont pas pu être chargés.")}}
 load();
 })();
-</script></body></html>
+</script>  <script src="app-shell-mobile.js" defer></script>
+</body></html>
