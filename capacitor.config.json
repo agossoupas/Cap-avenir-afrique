@@ -1,0 +1,9 @@
+{
+  "appId": "afrique.capavenir.app",
+  "appName": "Cap Avenir Afrique",
+  "webDir": "www",
+  "backgroundColor": "#101b3d",
+  "android": {
+    "allowMixedContent": false
+  }
+}
