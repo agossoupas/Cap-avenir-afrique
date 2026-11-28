@@ -392,6 +392,8 @@
 
     const resultats = document.getElementById("resultats");
     const recherche = document.getElementById("recherche");
+    const recherchePartagee = new URLSearchParams(location.search).get("q");
+    if (recherchePartagee) recherche.value = recherchePartagee;
     const lieu = document.getElementById("lieu");
     const compteur = document.getElementById("compteur");
 
