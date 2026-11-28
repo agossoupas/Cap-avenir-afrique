@@ -34,3 +34,22 @@ footer{border-top:3px solid #e7b84b}
 .caa-search-suggestions a:hover{background:#fff4d6}
 @media(max-width:700px){.hero{min-height:0!important;padding:52px 5% 62px!important}.hero h1{font-size:clamp(35px,10vw,49px)!important;letter-spacing:-1.4px!important}.hero-copy{font-size:15px!important}.section{padding-top:48px!important;padding-bottom:48px!important}.category{min-height:138px!important;padding:16px!important}}
 @media(max-width:600px){.caa-search-row{flex-direction:column}.caa-search-row button{padding:14px}}
+
+/* Dernières opportunités — cartes de publication */
+.caa-latest{background:linear-gradient(180deg,#f6f7fb,#fff)}
+.caa-latest .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.caa-view-all{display:inline-flex;gap:8px;align-items:center;color:#101b3d;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+.caa-view-all:hover{color:#9a7019}
+.caa-latest-status{font-size:13px;color:#65708a;margin:0 0 16px}
+.caa-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.caa-latest-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e3e7f0;border-radius:17px;padding:20px;box-shadow:0 12px 30px rgba(16,27,61,.07);min-width:0;transition:transform .2s,box-shadow .2s}
+.caa-latest-card:hover{transform:translateY(-4px);box-shadow:0 17px 35px rgba(16,27,61,.12)}
+.caa-latest-top{align-self:flex-start;padding:5px 10px;border-radius:20px;background:#fff4d6;color:#75520b;font-size:10px;font-weight:900;letter-spacing:.6px}
+.caa-latest-card h3{font:800 16px Manrope,sans-serif;color:#101b3d;line-height:1.4;margin:3px 0}
+.caa-latest-meta{font-size:12px;color:#65708a;line-height:1.5;margin:0}
+.caa-latest-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.caa-latest-detail,.caa-latest-apply{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;text-decoration:none}
+.caa-latest-detail{background:#101b3d;color:#fff}
+.caa-latest-apply{background:#e7b84b;color:#101b3d}
+@media(max-width:850px){.caa-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.caa-latest-grid{grid-template-columns:1fr}.caa-latest .section-head{align-items:flex-start;flex-direction:column}.caa-view-all{white-space:normal}}
