@@ -385,6 +385,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="offline-data.js"></script>
 
   <script>
     const SUPABASE_URL = "https://fhqppofwnoxiexnxivfx.supabase.co";
@@ -532,17 +533,18 @@ const idPartage = new URLSearchParams(location.search).get("offre");
         }
 
         bourses = (data || []).filter(nonExpiree);
+        window.CAAOffline.saveOffers(data || []);
         afficherBourses();
-
       } catch (erreur) {
         console.error("Erreur Supabase :", erreur);
-        compteur.textContent = "";
-        resultats.innerHTML = `
-          <div class="message">
-            Impossible de charger les bourses pour le moment.
-            Veuillez réessayer plus tard.
-          </div>
-        `;
+        bourses = window.CAAOffline.getOffers().filter(o => o.publie !== false && String(o.type||"").toLowerCase() === "bourse" && nonExpiree(o));
+        if (bourses.length) {
+          afficherBourses();
+          compteur.textContent += " · Mode hors connexion : dernières annonces enregistrées";
+        } else {
+          compteur.textContent = "";
+          resultats.innerHTML = '<div class="message"><h3>Connexion nécessaire pour charger les bourses</h3><p>Aucune bourse récente n\'est encore enregistrée sur cet appareil. Reconnecte-toi pour actualiser les annonces.</p></div>';
+        }
       }
     }
 
