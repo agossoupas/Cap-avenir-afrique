@@ -598,7 +598,7 @@ function normaliserRecherche(value) {
       if (!termes.length) return 0;
       const titre = normaliserRecherche(offre.titre), organisme = normaliserRecherche(offre.organisme);
       const domaine = normaliserRecherche(offre.domaine), lieu = normaliserRecherche(offre.lieu);
-      const description = normaliserRecherche(offre.description), tout = [titre,organisme,domaine,lieu,description].join(" ");
+      const description = normaliserRecherche(offre.description), type = normaliserRecherche(offre.type), tout = [titre,organisme,domaine,lieu,description,type].join(" ");
       if (!termes.every(t => tout.includes(t))) return -1;
       return termes.reduce((score,t) => score + (titre.includes(t)?8:0) + (domaine.includes(t)?4:0) + (organisme.includes(t)?3:0) + (lieu.includes(t)?2:0) + (description.includes(t)?1:0),0);
     }
