@@ -294,7 +294,7 @@
           const deadline = make("p","caa-latest-meta", "Date limite : " + (item.date_limite ? new Date(item.date_limite + "T00:00:00").toLocaleDateString("fr-FR") : "À vérifier auprès de l'organisme"));
           const actions = make("div","caa-latest-actions","");
           const details = make("a","caa-latest-detail","Voir l'annonce");
-          details.href = categoryPage(item.type) + "?offre=" + encodeURIComponent(item.id);
+          details.href = categoryPage(item.type) + "?q=" + encodeURIComponent(item.titre || "");
           actions.append(details);
           const applyUrl = safeLink(item.lien_candidature);
           if (applyUrl) {
