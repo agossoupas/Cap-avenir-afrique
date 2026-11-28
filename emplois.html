@@ -516,6 +516,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="offline-data.js"></script>
 
   <script>
     const SUPABASE_URL = "https://fhqppofwnoxiexnxivfx.supabase.co";
@@ -735,22 +736,18 @@ const idPartage = new URLSearchParams(location.search).get("offre");
         }
 
         offres = (data || []).filter(nonExpiree);
+        window.CAAOffline.saveOffers(data || []);
         afficherOffres();
-
       } catch (erreur) {
         console.error("Erreur lors du chargement des offres :", erreur);
-
-        compteur.textContent = "";
-
-        resultats.innerHTML = `
-          <div class="message">
-            <h3>Les offres ne sont pas accessibles actuellement</h3>
-            <p>
-              Le contenu informatif de cette page reste disponible.
-              Veuillez revenir plus tard pour consulter les annonces.
-            </p>
-          </div>
-        `;
+        offres = window.CAAOffline.getOffers().filter(o => o.publie !== false && ["emploi","stage"].includes(String(o.type||"").toLowerCase()) && nonExpiree(o));
+        if (offres.length) {
+          afficherOffres();
+          compteur.textContent += " · Mode hors connexion : dernières annonces enregistrées";
+        } else {
+          compteur.textContent = "";
+          resultats.innerHTML = '<div class="message"><h3>Connexion nécessaire pour charger les offres</h3><p>Aucune annonce récente n\'est encore enregistrée sur cet appareil. Reconnecte-toi pour actualiser les opportunités.</p></div>';
+        }
       }
     }
 
