@@ -1,4 +1,4 @@
-const CACHE_NAME = "cap-avenir-afrique-v20";
+const CACHE_NAME = "cap-avenir-afrique-v21";
 const APP_SHELL = [
   "./",
   "./index.html",
