@@ -1,9 +1,11 @@
 /* Cap Avenir Afrique — refonte visuelle légère et cohérente */
 :root{
-  --caa-green:#087443;--caa-green-dark:#064b2e;--caa-green-soft:#eaf5ee;
-  --caa-ink:#183327;--caa-muted:#65756c;--caa-paper:#f6f9f7;
-  --caa-line:#e3ebe6;--caa-gold:#f3bd52;--caa-white:#fff;
-  --caa-shadow:0 8px 24px rgba(16,55,34,.06);
+  --green:#101b3d;--green-dark:#101b3d;--green-soft:#eef1f8;
+  --ink:#202943;--muted:#65708a;--paper:#f6f7fb;--line:#e3e7f0;
+  --caa-green:#101b3d;--caa-green-dark:#101b3d;--caa-green-soft:#eef1f8;
+  --caa-ink:#202943;--caa-muted:#65708a;--caa-paper:#f6f7fb;
+  --caa-line:#e3e7f0;--caa-gold:#e7b84b;--caa-white:#fff;
+  --caa-shadow:0 8px 24px rgba(16,27,61,.07);
 }
 html{scroll-behavior:smooth}
 body{background:var(--caa-paper)!important;color:var(--caa-ink)!important;font-family:"DM Sans",Arial,sans-serif!important;line-height:1.6!important}
@@ -11,13 +13,13 @@ h1,h2,h3{font-family:Manrope,"DM Sans",Arial,sans-serif}
 h2{font-size:clamp(21px,3vw,28px)!important;line-height:1.25!important}
 p{line-height:1.65}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--caa-gold)!important;outline-offset:3px}
-header{background:#fff!important;color:var(--caa-ink)!important;border-bottom:1px solid var(--caa-line)!important;box-shadow:0 3px 14px rgba(16,55,34,.04)!important}
+header{background:#fff!important;color:var(--caa-ink)!important;border-bottom:1px solid var(--caa-line)!important;box-shadow:0 3px 14px rgba(16,27,61,.05)!important}
 header h1,header h2,header h3,header p,header .brand-name,header .logo{color:var(--caa-green-dark)!important}
 header nav{background:transparent!important}
 header nav a,body>nav a{color:#405449!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;padding:8px 10px!important;border-radius:9px!important}
 header nav a:hover,body>nav a:hover,header nav a[aria-current=page],body>nav a[aria-current=page]{background:var(--caa-green-soft)!important;color:var(--caa-green-dark)!important}
 body>nav{background:#fff!important;color:var(--caa-ink)!important;border-bottom:1px solid var(--caa-line)!important;box-shadow:none!important}
-.hero{background:linear-gradient(120deg,#064b2e,#087443)!important;color:#fff!important}
+.hero{background:linear-gradient(120deg,#101b3d,#263b70)!important;color:#fff!important}
 .hero h1,.hero h2,.hero p{color:#fff!important}
 main,.container{max-width:1080px!important}
 main>section,.section,.panel{border-radius:16px!important}
@@ -29,7 +31,7 @@ button,.button,.cta{background:var(--caa-green)!important;color:#fff!important;b
 button:hover,.button:hover,.cta:hover{background:var(--caa-green-dark)!important}
 .badge,.pill{background:var(--caa-green-soft)!important;color:var(--caa-green-dark)!important}
 .notice{background:#fff8e8!important;border-color:#f0dfb7!important;color:#655022!important}
-footer{background:#103b29!important;color:#e8f2ec!important}
+footer{background:#101b3d!important;color:#e8f2ec!important}
 footer p,footer a{color:#d7e7dc!important}
 .topbar{background:var(--caa-green-dark)!important}
 .brand-mark,.mark{background:var(--caa-green)!important}
@@ -64,7 +66,7 @@ footer p,footer a{color:#d7e7dc!important}
 .menu-toggle.is-open span:first-child{transform:translateY(7px) rotate(45deg)!important}
 .menu-toggle.is-open span:nth-child(2){opacity:0!important}
 .menu-toggle.is-open span:last-child{transform:translateY(-7px) rotate(-45deg)!important}
-.site-menu{position:absolute!important;right:5%!important;top:calc(100% + 8px)!important;width:min(310px,90vw)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;padding:12px!important;background:#fff!important;border:1px solid var(--caa-line)!important;border-radius:16px!important;box-shadow:0 18px 45px rgba(16,55,34,.16)!important}
+.site-menu{position:absolute!important;right:5%!important;top:calc(100% + 8px)!important;width:min(310px,90vw)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;padding:12px!important;background:#fff!important;border:1px solid var(--caa-line)!important;border-radius:16px!important;box-shadow:0 18px 45px rgba(16,27,61,.16)!important}
 .site-menu[hidden]{display:none!important}
 .site-menu a{display:block!important;padding:12px 13px!important;border-radius:9px!important;color:var(--caa-ink)!important;font-size:14px!important;text-decoration:none!important}
 .site-menu a:hover,.site-menu a[aria-current=page]{background:var(--caa-green-soft)!important;color:var(--caa-green-dark)!important}
