@@ -1,0 +1,32 @@
+/* Gemini DemoLab-inspired visual refinement — Cap Avenir Afrique home */
+:root{--caa-accent:#d8ad43;--caa-navy:#12213d;--caa-surface:#fff;--caa-soft:#edf3f0}
+.site-header{backdrop-filter:blur(12px);background:rgba(255,255,255,.96)!important}
+.brand-mark{background:linear-gradient(135deg,#0a8750,#06452d)!important}
+.hero{min-height:480px;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 18%,#46a57955 0%,transparent 42%),linear-gradient(120deg,#071e17,#075c38 65%,#0b8751)!important}
+.hero-inner{width:100%;max-width:1160px}
+.hero h1{max-width:850px;font-size:clamp(38px,6vw,72px)!important;line-height:1.04!important;letter-spacing:-2.8px!important}
+.hero h1 span{color:#f2c766!important}
+.hero-copy{max-width:660px;font-size:17px!important}
+.home-primary-cta{padding:15px 23px!important;box-shadow:0 12px 24px #041b1250;transition:transform .2s,box-shadow .2s!important}
+.home-primary-cta:hover{transform:translateY(-3px)!important;box-shadow:0 16px 30px #041b1250}
+.category-grid{gap:16px!important}
+.category{position:relative;overflow:hidden;border-radius:19px!important;min-height:155px!important;padding:22px!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.category:after{content:"↗";position:absolute;right:17px;top:17px;color:#a2b7aa;font-size:17px;font-weight:700}
+.category:hover{transform:translateY(-5px)!important;border-color:#8dc5a4!important;box-shadow:0 15px 30px #0b56301a!important}
+.category-icon{width:48px!important;height:48px!important;border-radius:15px!important;background:linear-gradient(135deg,#e5f4eb,#f5faf6)!important}
+.category h3{font-size:14px!important}
+.section{padding-top:74px!important;padding-bottom:74px!important}
+.section-head{margin-bottom:30px!important}
+.kicker{letter-spacing:1.4px!important}
+.home-discover{background:linear-gradient(135deg,#eaf4ee,#fff)!important}
+.home-discover-inner{padding-top:10px;padding-bottom:10px}
+#outils-candidat .category{min-height:130px!important}
+footer{border-top:3px solid #d8ad43}
+#caf-chat-button{background:linear-gradient(135deg,#087443,#064b2e)!important}
+@media(max-width:700px){
+ .hero{min-height:0!important;padding:52px 5% 62px!important}
+ .hero h1{font-size:clamp(35px,10vw,49px)!important;letter-spacing:-1.4px!important}
+ .hero-copy{font-size:15px!important}
+ .section{padding-top:48px!important;padding-bottom:48px!important}
+ .category{min-height:138px!important;padding:16px!important}
+}
